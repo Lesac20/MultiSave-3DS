@@ -3,8 +3,8 @@ BUILD := build
 SOURCES := source
 INCLUDES := include
 
-ARCH := -march=armv6k -mtune=mpcore -mfloat-abi=hard
-CFLAGS := -g -Wall -Wextra -O2 -mword-relocations -ffunction-sections $(ARCH) $(INCLUDE)
+ARCH := -march=armv6k -mtune=mpcore
+CFLAGS := -g -Wall -Wextra -O2 -mword-relocations -ffunction-sections $(ARCH) -mfloat-abi=hard $(INCLUDE)
 LDFLAGS := -specs=3dsx.specs -g $(ARCH) -Wl,--gc-sections
 LIBS := -lctru
 

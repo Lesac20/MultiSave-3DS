@@ -1,0 +1,28 @@
+name: Build MultiSave-3DS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build 3DSX
+        run: |
+          make clean
+          make
+      - name: Upload homebrew build
+        uses: actions/upload-artifact@v4
+        with:
+          name: MultiSave-3DS-prototype
+          path: |
+            MultiSave.3dsx
+            MultiSave.elf
+          if-no-files-found: error

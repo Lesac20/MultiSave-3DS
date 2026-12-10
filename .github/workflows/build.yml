@@ -19,12 +19,16 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
+      - name: Install Nintendo 3DS development libraries
+        run: dkp-pacman -S --needed --noconfirm 3ds-dev
+
       - name: Verify devkitPro and libctru
         run: |
           echo "DEVKITPRO=$DEVKITPRO"
           echo "DEVKITARM=$DEVKITARM"
           test -f "$DEVKITPRO/libctru/include/3ds.h"
-          echo "libctru OK"
+          echo "libctru headers OK"
+          find "$DEVKITPRO" -name 3dsx_crt0.o -print -quit | grep .
 
       - name: Build application
         run: |

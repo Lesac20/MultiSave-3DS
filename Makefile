@@ -5,7 +5,7 @@ INCLUDES := include
 
 ARCH := -march=armv6k -mtune=mpcore
 CFLAGS := -g -Wall -Wextra -O2 -mword-relocations -ffunction-sections $(ARCH) -mfloat-abi=hard $(INCLUDE)
-LDFLAGS := -specs=3dsx.specs -g $(ARCH) -Wl,--gc-sections
+LDFLAGS := -specs=3dsx.specs -g -Wl,--gc-sections
 LIBS := -lctru
 
 ifneq ($(BUILD),$(notdir $(CURDIR)))

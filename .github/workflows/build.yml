@@ -14,6 +14,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Install Nintendo 3DS development libraries
+        run: dkp-pacman -S --needed --noconfirm 3ds-dev
       - name: Build 3DSX
         run: |
           make clean

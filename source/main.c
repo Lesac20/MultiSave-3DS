@@ -13,27 +13,57 @@ static SaveSlot slots[3] = {
 };
 
 static int selected_slot = 0;
+static PrintConsole top_console;
+static PrintConsole bottom_console;
 
 static void draw_ui(void) {
+    // Ecran superieur : titre et emplacements.
+    consoleSelect(&top_console);
     consoleClear();
-    printf("\x1b[1;1HMultiSave-3DS - Prototype V1\n");
-    printf("--------------------------------\n\n");
-    printf("Choisis un emplacement :\n\n");
+
+    printf("\n");
+    printf("          MULTISAVE-3DS\n");
+    printf("          Prototype V1\n");
+    printf("\n");
+    printf("  +------------------------------+\n");
+    printf("  |      TES EMPLACEMENTS        |\n");
+    printf("  +------------------------------+\n");
 
     for (int i = 0; i < 3; i++) {
-        printf("%s %s  [%s]\n",
+        printf("  |                              |\n");
+        printf("  | %s %s\n",
                (i == selected_slot) ? ">" : " ",
-               slots[i].name,
+               slots[i].name);
+        printf("  |      Etat : %-16s |\n",
                slots[i].occupied ? "Donnees detectees" : "Vide");
+        printf("  |                              |\n");
     }
 
-    printf("\n--------------------------------\n");
-    printf("Gauche/Droite : choisir un emplacement\n");
-    printf("A : Sauvegarder sous... (prototype)\n");
-    printf("Y : Charger depuis... (prototype)\n");
-    printf("START : quitter\n\n");
-    printf("SECURITE : aucune sauvegarde de jeu n'est\n");
-    printf("lue, remplacee ou modifiee dans cette version.\n");
+    printf("  +------------------------------+\n");
+
+    // Ecran inferieur : details et commandes.
+    consoleSelect(&bottom_console);
+    consoleClear();
+
+    printf("\n");
+    printf("          EMPLACEMENT CHOISI\n");
+    printf("\n");
+    printf("  %s\n", slots[selected_slot].name);
+    printf("  Etat : %s\n",
+           slots[selected_slot].occupied ? "Donnees detectees" : "Vide");
+    printf("\n");
+    printf("  COMMANDES\n");
+    printf("  Gauche / Droite : choisir\n");
+    printf("  A : Sauvegarder sous...\n");
+    printf("  Y : Charger depuis...\n");
+    printf("  START : quitter\n");
+    printf("\n");
+    printf("  Les actions A et Y sont encore\n");
+    printf("  des fonctions de prototype.\n");
+    printf("\n");
+    printf("  SECURITE\n");
+    printf("  Aucune sauvegarde de jeu n'est\n");
+    printf("  lue ou modifiee pour le moment.\n");
 }
 
 int main(int argc, char **argv) {
@@ -41,7 +71,8 @@ int main(int argc, char **argv) {
     (void)argv;
 
     gfxInitDefault();
-    consoleInit(GFX_TOP, NULL);
+    consoleInit(GFX_TOP, &top_console);
+    consoleInit(GFX_BOTTOM, &bottom_console);
 
     while (aptMainLoop()) {
         hidScanInput();
@@ -51,7 +82,7 @@ int main(int argc, char **argv) {
         if (keys & KEY_LEFT) selected_slot = (selected_slot + 2) % 3;
         if (keys & KEY_RIGHT) selected_slot = (selected_slot + 1) % 3;
 
-        // Save/restore actions remain disabled until a safe backend is validated.
+        // Les actions de sauvegarde/restauration restent desactivees.
         draw_ui();
         gfxFlushBuffers();
         gfxSwapBuffers();

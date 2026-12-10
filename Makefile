@@ -22,7 +22,7 @@ CFLAGS := -g -Wall -Wextra -O2 -mword-relocations \
 CFLAGS += $(foreach dir,$(INCLUDES),-I$(CURDIR)/$(dir)) -I$(DEVKITPRO)/libctru/include -I$(CURDIR)/$(BUILD) -D__3DS__
 
 # Le linker utilise les specs 3DS, sans recopier les options ARCH
-LDFLAGS := -specs=3dsx.specs -g -Wl,--gc-sections
+LDFLAGS := -specs=3dsx.specs -g -march=armv6k -mfloat-abi=hard -L$(DEVKITARM)/arm-none-eabi/lib/armv6k/fpu -Wl,--gc-sections
 
 LIBS := -lctru
 LIBDIRS := $(CTRULIB)

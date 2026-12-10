@@ -2,29 +2,38 @@ name: Build MultiSave-3DS
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   pull_request:
   workflow_dispatch:
 
 jobs:
   build:
+    name: Build Nintendo 3DS homebrew
     runs-on: ubuntu-latest
+
     container:
       image: devkitpro/devkitarm:latest
+
     steps:
-      - name: Checkout
+      - name: Checkout project
         uses: actions/checkout@v4
-      - name: Install Nintendo 3DS development libraries
-        run: dkp-pacman -S --needed --noconfirm 3ds-dev
-      - name: Build 3DSX
+
+      - name: Verify devkitPro and libctru
+        run: |
+          echo "DEVKITPRO=$DEVKITPRO"
+          echo "DEVKITARM=$DEVKITARM"
+          test -f "$DEVKITPRO/libctru/include/3ds.h"
+          echo "libctru OK"
+
+      - name: Build application
         run: |
           make clean
           make
-      - name: Upload homebrew build
+
+      - name: Upload 3DSX
         uses: actions/upload-artifact@v4
         with:
-          name: MultiSave-3DS-prototype
-          path: |
-            MultiSave.3dsx
-            MultiSave.elf
+          name: MultiSave-3DS
+          path: MultiSave.3dsx
           if-no-files-found: error
